@@ -32,6 +32,9 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: {
       icon: config?.website.favicon || "/favicon.ico",
     },
+    verification: {
+      google: "paT7Er8igpJzdL8AVDlkStJLLEoUIbkY0Kvtau2iFKs",
+    },
   };
 }
 
