@@ -7,6 +7,7 @@ import {
 } from "framer-motion";
 import { useRef } from "react";
 
+import { HOME_ABOUT } from "@/data/home-page-content";
 
 export function HugeAbout() {
   const ref = useRef<HTMLDivElement>(null);
@@ -56,69 +57,30 @@ export function HugeAbout() {
       >
         {/* LEFT CONTENT */}
         <motion.div style={{ y: yText }} className="lg:col-span-6">
-          <motion.p
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.7 }}
-            className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-6 flex items-center gap-3"
-          >
-            <span className="w-8 h-px bg-muted-foreground" />
-            About us
-          </motion.p>
-
           <motion.h2
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-2xl md:text-4xl lg:text-6xl font-semibold tracking-tight max-w-3xl leading-tight"
+            className="text-2xl md:text-4xl lg:text-5xl font-semibold tracking-tight max-w-3xl leading-tight"
           >
-            We build products people remember.
+            {HOME_ABOUT.heading}
           </motion.h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-8 text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed text-justify"
-          >
-          We&apos;re an AI studio of engineers, designers and product thinkers.
-          We design and build AI products, web platforms and mobile
-          applications for teams that need the system in production. You can
-          reach the studio in the United Kingdom, the United States, and
-          Pakistan.
-
-          The work starts from the constraint in front of us: the data that
-          exists, the workflow that has to change, and the date a first version
-          has to be usable. Interface, architecture and implementation stay on
-          one team so a decision made early is still visible in the code that
-          ships.
-          </motion.p>
-
- 
-
-          {/* STATS */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-10 grid grid-cols-2 gap-6 max-w-md"
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="mt-8 space-y-5 max-w-2xl"
           >
-            {[
-              { k: "Reach", v: "UK · US · Pakistan" },
-              { k: "Focus", v: "Product · AI" },
-              { k: "Delivery", v: "Fixed scope" },
-              { k: "Contact", v: "Phone · Email" },
-            ].map((row) => (
-              <div key={row.k} className="border-t border-border/40 pt-3">
-                <p className="text-sm uppercase tracking-widest font-medium text-muted-foreground">
-                  {row.k}
-                </p>
-                <p className="text-lg font-medium mt-1">{row.v}</p>
-              </div>
+            {HOME_ABOUT.paragraphs.map((paragraph) => (
+              <p
+                key={paragraph}
+                className="text-base md:text-lg text-muted-foreground leading-relaxed"
+              >
+                {paragraph}
+              </p>
             ))}
           </motion.div>
         </motion.div>

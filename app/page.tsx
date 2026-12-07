@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 
 import { HomeExperience } from "@/components/landingPage/HomeExperience";
-import { pageAlternates, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { HOME_FAQS, HOME_SEO } from "@/data/home-page-content";
+import { pageAlternates } from "@/lib/site";
 import { withEditedPageSeo } from "@/lib/cms/erp-edits";
 
 const pageMetadata: Metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
+  title: HOME_SEO.title,
+  description: HOME_SEO.description,
   alternates: pageAlternates("/"),
 };
 
@@ -16,6 +17,33 @@ export async function generateMetadata(): Promise<Metadata> {
   return withEditedPageSeo("/", pageMetadata);
 }
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: HOME_FAQS.faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: [
+        ...faq.answer,
+        ...(faq.list ?? []),
+        ...(faq.answerAfterList ? [faq.answerAfterList] : []),
+      ].join(" "),
+    },
+  })),
+};
+
 export default function HomePage() {
-  return <HomeExperience />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
+      <HomeExperience />
+    </>
+  );
 }

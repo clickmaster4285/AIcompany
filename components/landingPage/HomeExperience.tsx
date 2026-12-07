@@ -6,11 +6,13 @@ import { HugePreloader } from "@/components/landingPage/HugePreloader";
 import { HugeHero } from "@/components/landingPage/HugeHero";
 import { HugeAbout } from "@/components/landingPage/HugeAbout";
 import { HugeProcess } from "@/components/landingPage/HugeProcess";
-import { HugeLogos } from "@/components/landingPage/HugeLogos";
-import { HugeScrollSection } from "@/components/landingPage/HugeScrollSection";
-import { StatCardSection } from "@/components/landingPage/StatCard";
-import { ScrollVideoSection } from "@/components/landingPage/ScrollVideoSection";
-import AiTagSliderSection from "@/components/landingPage/AiTagSliderSection";
+import {
+  HomeCaseStudies,
+  HomeContactCta,
+  HomeFaqs,
+  HomeServices,
+  HomeWhyChoose,
+} from "@/components/landingPage/HomeSections";
 
 export function HomeExperience() {
   const [loaded, setLoaded] = useState(false);
@@ -32,12 +34,12 @@ export function HomeExperience() {
       <HugePreloader onComplete={() => setLoaded(true)} />
       <HugeHero visible={loaded} />
       <HugeAbout />
-      <HugeLogos />
+      <HomeServices />
+      <HomeWhyChoose />
       <HugeProcess />
-      <StatCardSection />
-      <ScrollVideoSection />
-      <HugeScrollSection />
-      <AiTagSliderSection />
+      <HomeCaseStudies />
+      <HomeFaqs />
+      <HomeContactCta />
     </div>
   );
 }

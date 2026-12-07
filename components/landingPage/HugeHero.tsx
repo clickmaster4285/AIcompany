@@ -3,18 +3,21 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 
-const HEADING = "Unlock the Power of Intelligent Automation.";
+import { HOME_CTA, HOME_HERO } from '@/data/home-page-content';
 
 interface HugeHeroProps {
   visible: boolean;
 }
 
-const words = ["Unlock", "the", "Power", "of", "Intelligent", "Automation."];
+const words = HOME_HERO.heading.split(' ');
+// Gradient on the closing words ("Custom Business Solutions").
+const GRADIENT_FROM = words.length - 3;
 
 export function HugeHero({ visible }: HugeHeroProps) {
   return (
-    <section className="relative h-screen w-full overflow-hidden text-white">
+    <section className="relative min-h-screen w-full overflow-hidden text-white">
       {/* Background video */}
       <video
         src="/video/ai.mp4"
@@ -27,7 +30,7 @@ export function HugeHero({ visible }: HugeHeroProps) {
       />
 
       {/* Overlays */}
-      <div aria-hidden className="absolute inset-0 z-[1] bg-black/55" />
+      <div aria-hidden className="absolute inset-0 z-[1] bg-black/60" />
       <div
         aria-hidden
         className="absolute inset-0 z-[1] pointer-events-none"
@@ -47,27 +50,17 @@ export function HugeHero({ visible }: HugeHeroProps) {
       />
 
       {/* Hero content */}
-      <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-12">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/70 mb-6"
-        >
-          <span className="w-8 h-px bg-white/70" />
-          AI development studio
-        </motion.span>
-
+      <div className="relative z-10 min-h-screen flex flex-col justify-center px-6 md:px-12 py-24">
         <h1
-          aria-label={HEADING}
-          className={`hero-heading text-[10vw] lg:text-[6vw] leading-[1.34] font-semibold tracking-tighter max-w-[1100px]${visible ? " is-in" : ""}`}
+          aria-label={HOME_HERO.heading}
+          className={`hero-heading text-[9vw] lg:text-[5vw] leading-[1.25] font-semibold tracking-tighter max-w-[1200px]${visible ? " is-in" : ""}`}
         >
           {words.map((word, index) => (
-            <span key={word}>
+            <span key={`${word}-${index}`}>
               <span className="hero-word">
                 <span
-                  className={index >= 4 ? "hero-word-inner hero-word-gradient" : "hero-word-inner"}
-                  style={{ animationDelay: `${0.25 + index * 0.12}s` }}
+                  className={index >= GRADIENT_FROM ? "hero-word-inner hero-word-gradient" : "hero-word-inner"}
+                  style={{ animationDelay: `${0.25 + index * 0.1}s` }}
                 >
                   {word}
                 </span>
@@ -81,28 +74,31 @@ export function HugeHero({ visible }: HugeHeroProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 1 }}
-          className="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-4xl"
+          className="mt-8 max-w-4xl space-y-4"
         >
-          <p className="max-w-5xl text-base md:text-xl font-semibold text-justify text-white/80">
-            ClickMasters Artificial Intelligence Company designs and builds AI products, web platforms, and mobile software for teams that need the system in production. Strategy, design, and engineering stay on one team.
+          {HOME_HERO.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="text-base md:text-lg text-white/80 leading-relaxed">
+              {paragraph}
+            </p>
+          ))}
+
+          <p className="pt-2 text-lg md:text-2xl font-semibold text-white">
+            {HOME_HERO.tagline}
           </p>
+          <p className="text-base md:text-lg font-medium text-white/90">
+            {HOME_HERO.price}
+          </p>
+
+          <div className="pt-4">
+            <Link
+              href={HOME_CTA.href}
+              className="inline-flex items-center gap-3 bg-white text-black rounded-full px-8 py-4 text-sm font-medium hover:opacity-90 transition-opacity"
+            >
+              {HOME_CTA.label} <span aria-hidden>→</span>
+            </Link>
+          </div>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={visible ? { opacity: 1 } : {}}
-        transition={{ delay: 1.5, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-xs uppercase tracking-widest text-white/70"
-      >
-        <span>Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-px h-10 bg-white/40"
-        />
-      </motion.div>
     </section>
   );
 }

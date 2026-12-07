@@ -124,7 +124,7 @@ const ExpandOnHover = ({ items }: Props) => {
                     {/* Description - shown when active */}
                     <div
                       className={`overflow-hidden transition-all duration-300 ${
-                        isActive ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
+                        isActive ? "max-h-60 opacity-100" : "max-h-0 opacity-0"
                       }`}
                     >
                       <p className="text-white/90 text-[17px] leading-relaxed">
