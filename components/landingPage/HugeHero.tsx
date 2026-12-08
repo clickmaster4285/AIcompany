@@ -4,17 +4,19 @@
 
 import { motion } from 'framer-motion';
 
-const HEADING = "Unlock the Power of Intelligent Automation.";
+const HEADING = "AI Development Company for Custom Business Solutions";
+
+const CONTACT_URL = "https://clickmastersartificialintelligencecompany.com/contact";
 
 interface HugeHeroProps {
   visible: boolean;
 }
 
-const words = ["Unlock", "the", "Power", "of", "Intelligent", "Automation."];
+const words = HEADING.split(" ");
 
 export function HugeHero({ visible }: HugeHeroProps) {
   return (
-    <section className="relative h-screen w-full overflow-hidden text-white">
+    <section className="relative min-h-screen w-full overflow-hidden text-white">
       {/* Background video */}
       <video
         src="/video/ai.mp4"
@@ -27,7 +29,7 @@ export function HugeHero({ visible }: HugeHeroProps) {
       />
 
       {/* Overlays */}
-      <div aria-hidden className="absolute inset-0 z-[1] bg-black/55" />
+      <div aria-hidden className="absolute inset-0 z-[1] bg-black/60" />
       <div
         aria-hidden
         className="absolute inset-0 z-[1] pointer-events-none"
@@ -47,26 +49,16 @@ export function HugeHero({ visible }: HugeHeroProps) {
       />
 
       {/* Hero content */}
-      <div className="relative z-10 h-full flex flex-col justify-center px-6 md:px-12">
-        <motion.span
-          initial={{ opacity: 0, y: 20 }}
-          animate={visible ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-white/70 mb-6"
-        >
-          <span className="w-8 h-px bg-white/70" />
-          AI development studio
-        </motion.span>
-
+      <div className="relative z-10 min-h-screen flex flex-col justify-center px-6 md:px-12 py-24">
         <h1
           aria-label={HEADING}
-          className={`hero-heading text-[10vw] lg:text-[6vw] leading-[1.34] font-semibold tracking-tighter max-w-[1100px]${visible ? " is-in" : ""}`}
+          className={`hero-heading text-[9vw] lg:text-[4.5vw] leading-[1.25] font-semibold tracking-tighter max-w-[1200px]${visible ? " is-in" : ""}`}
         >
           {words.map((word, index) => (
-            <span key={word}>
+            <span key={`${word}-${index}`}>
               <span className="hero-word">
                 <span
-                  className={index >= 4 ? "hero-word-inner hero-word-gradient" : "hero-word-inner"}
+                  className={index >= words.length - 3 ? "hero-word-inner hero-word-gradient" : "hero-word-inner"}
                   style={{ animationDelay: `${0.25 + index * 0.12}s` }}
                 >
                   {word}
@@ -81,28 +73,33 @@ export function HugeHero({ visible }: HugeHeroProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={visible ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 1 }}
-          className="mt-6 flex flex-col md:flex-row md:items-end justify-between gap-6 max-w-4xl"
+          className="mt-8 max-w-4xl space-y-4 text-base md:text-lg text-white/80 leading-relaxed"
         >
-          <p className="max-w-5xl text-base md:text-xl font-semibold text-justify text-white/80">
-            ClickMasters Artificial Intelligence Company designs and builds AI products, web platforms, and mobile software for teams that need the system in production. Strategy, design, and engineering stay on one team.
+          <p>
+            ClickMasters is an AI development company that designs and builds custom AI software for businesses across the United States. We develop AI applications, intelligent agents, machine learning systems, and generative AI solutions that fit your business needs.
           </p>
+          <p>
+            Whether you want to automate a complex workflow, build an AI-powered product, improve customer support, or make better use of business data, we help turn your idea into working software.
+          </p>
+          <p>
+            Our approach brings product strategy, design, and engineering together. We focus on the problem your business needs to solve, the data and systems involved, and the requirements for a solution that can work in practice.
+          </p>
+          <p className="pt-2 text-lg md:text-2xl font-semibold text-white">
+            Custom AI software that fits your business.
+          </p>
+          <p className="text-white/90 font-medium">
+            Custom AI development projects start at $20,000.
+          </p>
+          <div className="pt-4">
+            <a
+              href={CONTACT_URL}
+              className="inline-flex items-center rounded-full bg-white px-7 py-3 text-sm md:text-base font-semibold text-black transition hover:bg-white/85"
+            >
+              Discuss Your AI Project
+            </a>
+          </div>
         </motion.div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={visible ? { opacity: 1 } : {}}
-        transition={{ delay: 1.5, duration: 0.6 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-xs uppercase tracking-widest text-white/70"
-      >
-        <span>Scroll</span>
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          className="w-px h-10 bg-white/40"
-        />
-      </motion.div>
     </section>
   );
 }
