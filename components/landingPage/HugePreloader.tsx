@@ -148,10 +148,10 @@ export function HugePreloader({ onComplete }: { onComplete: () => void }) {
                     backgroundClip: "text",
                   }}
                 >
-                  ClickMasters AI
+                  ClickMasters
                 </span>
                 <span className="block mt-5 text-lg md:text-2xl tracking-[0.2em] uppercase text-background/70 font-bold">
-                  Intelligence in Every Click
+                  {"— "}Intelligence in Every Click
                 </span>
               </motion.p>
             )}

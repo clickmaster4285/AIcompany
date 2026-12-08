@@ -23,7 +23,7 @@ export const HOME_HERO = {
 };
 
 export const HOME_ABOUT = {
-  heading: "About ClickMasters' Artificial Intelligence Company",
+  heading: "About ClickMasters AI Company",
   paragraphs: [
     "ClickMasters is an AI software development company that brings engineers, designers, and product thinkers together to build AI products and digital systems. We work with businesses that need more than a standard AI tool: they need software designed around their processes, users, and technical requirements.",
     "Our work covers custom AI applications, generative AI, large language model solutions, AI agents, machine learning, and software development. We consider the complete product, including its user experience, data, integrations, and deployment requirements.",
@@ -267,7 +267,7 @@ export const HOME_CASE_STUDIES = {
   studies: [
     {
       n: "1",
-      title: "Demand Forecasting for a National Retailer's Midwest Distribution Centre",
+      title: "Demand Forecasting for a National Retailer's Midwest Distribution Center",
       challenge:
         "Improve inventory planning and reduce stockout risk across a retailer's Midwest distribution operation.",
       solution:
@@ -281,7 +281,7 @@ export const HOME_CASE_STUDIES = {
       challenge: "Increase cross-selling of related products to existing accounts.",
       solution: "A recommendation engine that cross-sells related SKUs.",
       outcome:
-        "Average order value increased by 8% on $200M annual revenue, equal to a $16M revenue increase. Year 1 development cost: $55,000. Payback: under 1 month.",
+        "Average order value increased by 8% on $200M annual revenue, equal to a $16M revenue increase. Year 1 development cost: $55,000. Payback: under 1 month (on $200M annual revenue, Year 1).",
     },
     {
       n: "3",

@@ -48,13 +48,6 @@ const ExpandOnHover = ({ items }: Props) => {
 
                 <div className="absolute inset-0 bg-black/40" />
 
-                {/* Number */}
-                <div className="absolute left-6 top-6 z-10">
-                  <span className="text-white/70 text-sm font-mono">
-                    {item.n}
-                  </span>
-                </div>
-
                 {/* Expanded Content */}
                 <div
                   className={`absolute bottom-0 left-0 right-0 p-6 text-white transition-all duration-500 z-10 ${
@@ -64,7 +57,7 @@ const ExpandOnHover = ({ items }: Props) => {
                   }`}
                 >
                   <h3 className="text-4xl md:text-5xl font-semibold mb-3">
-                    {item.title}
+                    {`${item.n}. ${item.title}`}
                   </h3>
                   <p className="text-lg text-white/80 max-w-md">
                     {item.desc}
@@ -108,17 +101,10 @@ const ExpandOnHover = ({ items }: Props) => {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
 
-                  {/* Number */}
-                  <div className="absolute left-5 top-5 z-10">
-                    <span className="text-white/70 text-sm font-mono">
-                      {item.n}
-                    </span>
-                  </div>
-
                   {/* Title always visible on mobile */}
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <h3 className="text-3xl font-semibold text-white mb-2">
-                      {item.title}
+                      {`${item.n}. ${item.title}`}
                     </h3>
 
                     {/* Description - shown when active */}

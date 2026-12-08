@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   CheckCircle2,
@@ -19,6 +20,8 @@ const projectTypes = [
 ];
 
 export function GlobalLeadForm() {
+  const pathname = usePathname();
+  const isHomePage = pathname === "/";
   const [submitted, setSubmitted] =
     useState(false);
   const [submitting, setSubmitting] =
@@ -152,6 +155,7 @@ export function GlobalLeadForm() {
             </label>
           </div>
 
+          {!isHomePage && (
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <label className="grid gap-2">
               <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">
@@ -194,6 +198,7 @@ export function GlobalLeadForm() {
               </select>
             </label>
           </div>
+          )}
 
           <label className="mt-4 grid gap-2">
             <span className="text-xs font-medium uppercase tracking-[0.18em] text-muted-foreground">

@@ -77,7 +77,7 @@ export function HomeServices() {
                     href={service.href}
                     className="inline-flex items-baseline gap-3 hover:underline underline-offset-4 decoration-1"
                   >
-                    <span className="text-sm font-mono text-muted-foreground">{service.n}.</span>
+                    <span className="text-sm font-mono text-muted-foreground">{service.n}.</span>{" "}
                     <span>{service.title}</span>
                   </Link>
                 </h3>
@@ -140,7 +140,7 @@ export function HomeCaseStudies() {
             <Reveal key={study.title} delay={(i % 2) * 0.08}>
               <article className="h-full rounded-3xl border border-border bg-card/40 p-6 md:p-8">
                 <h3 className="text-xl md:text-2xl font-semibold tracking-tight">
-                  <span className="mr-2 text-sm font-mono text-muted-foreground">{study.n}.</span>
+                  <span className="mr-2 text-sm font-mono text-muted-foreground">{study.n}.</span>{" "}
                   {study.title}
                 </h3>
                 <dl className="mt-6 space-y-5">
@@ -179,7 +179,7 @@ export function HomeFaqs() {
             <details key={faq.question} className="group py-6">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-6 [&::-webkit-details-marker]:hidden">
                 <h3 className="text-lg md:text-xl font-semibold tracking-tight">
-                  <span className="mr-2 text-sm font-mono text-muted-foreground">{faq.n}.</span>
+                  <span className="mr-2 text-sm font-mono text-muted-foreground">{faq.n}.</span>{" "}
                   {faq.question}
                 </h3>
                 <span
