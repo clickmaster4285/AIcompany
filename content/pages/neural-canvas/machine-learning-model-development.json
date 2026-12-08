@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Performance targets in the contract",
-    "metrics": [
-      {
-        "value": "$25K",
-        "label": "Starting investment",
-        "description": "For standard classification on existing data"
-      },
-      {
-        "value": "$40K–$100K",
-        "label": "Most common range",
-        "description": "For enterprise ML projects"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free proposal within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Custom ML models",

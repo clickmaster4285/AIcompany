@@ -502,7 +502,7 @@ export function NeuralTableSection({
         <div
           className={cn(
             usesFaqTightHeading &&
-              "-mb-16 sm:-mb-14 lg:-mb-56",
+              "mb-10 sm:mb-12 lg:mb-14",
           )}
         >
           <SectionHeading

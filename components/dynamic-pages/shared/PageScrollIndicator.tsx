@@ -247,7 +247,7 @@ export function PageScrollIndicator({
               "fixed right-5 top-1/2",
               "z-50 hidden",
               "-translate-y-1/2",
-              "xl:block",
+              "min-[1600px]:block",
             )}
           >
             <div

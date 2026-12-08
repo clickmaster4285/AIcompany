@@ -6,7 +6,48 @@ import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { serviceNavigationItems } from '@/data/service-navigation';
+import {
+  coreServiceCategories,
+  coreServiceNavigationItems,
+  serviceNavigationItems,
+  type ServiceNavItem,
+} from '@/data/service-navigation';
+
+// Two service groups share a column so the menu fits in three even columns.
+const serviceColumns: (typeof coreServiceCategories[number])[][] = [
+  ['Build AI Products'],
+  ['LLM & Language AI', 'Strategy & Governance'],
+  ['Machine Learning & Data'],
+];
+
+function ServiceLink({
+  item,
+  active,
+  onNavigate,
+}: {
+  item: ServiceNavItem;
+  active: boolean;
+  onNavigate: () => void;
+}) {
+  return (
+    <Link
+      href={item.path}
+      onClick={onNavigate}
+      title={item.description}
+      className={cn(
+        'group/link flex items-center gap-2.5 rounded-lg px-2.5 py-[7px] text-[13px] leading-tight transition-colors duration-150',
+        active
+          ? 'bg-violet-500/15 text-white'
+          : 'text-white/65 hover:bg-white/[0.06] hover:text-white',
+      )}
+    >
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-white/[0.06] bg-white/[0.03] text-[13px] transition-colors group-hover/link:border-violet-400/30">
+        {item.icon}
+      </span>
+      <span className="min-w-0 truncate">{item.navLabel ?? item.title}</span>
+    </Link>
+  );
+}
 
 export function ServiceDropdownNav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,23 +72,23 @@ export function ServiceDropdownNav() {
     return () => document.removeEventListener('keydown', handleEscape);
   }, []);
 
+  const close = () => setIsOpen(false);
+  const totalServices = coreServiceNavigationItems.length + serviceNavigationItems.length;
+
   return (
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "text-sm font-medium text-white/80 hover:text-white transition-colors flex items-center gap-1",
-          isOpen && "text-white"
+          'text-sm font-medium text-white/80 hover:text-white transition-colors flex items-center gap-1',
+          isOpen && 'text-white',
         )}
         aria-expanded={isOpen}
         aria-haspopup="true"
       >
         <span>Services</span>
         <svg
-          className={cn(
-            "w-3 h-3 transition-transform duration-300",
-            isOpen && "rotate-180"
-          )}
+          className={cn('w-3 h-3 transition-transform duration-300', isOpen && 'rotate-180')}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -57,122 +98,105 @@ export function ServiceDropdownNav() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-[700px] max-w-[90vw] glass rounded-xl shadow-2xl overflow-hidden dropdown-enter">
-          <div className="flex h-[420px]">
-            {/* Left Side - Main Page */}
-            <div className="w-1/3 border-r border-white/10 overflow-y-auto p-4 bg-background/60">
-              <div className="text-xs font-semibold text-ink-mute uppercase tracking-wider mb-3">
-                Main Page
-              </div>
+        <div
+          className={cn(
+            'fixed left-1/2 top-[76px] z-50 w-[1100px] max-w-[96vw] -translate-x-1/2',
+            'overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b0f]',
+            'shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] ring-1 ring-violet-500/10',
+            'animate-in fade-in slide-in-from-top-2 duration-200',
+          )}
+        >
+          {/* Top accent line */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-violet-400/60 to-transparent"
+          />
 
-              <Link
-                href="/ai-development"
-                onClick={() => setIsOpen(false)}
-                className={cn(
-                  "block p-4 rounded-xl transition-all duration-300",
-                  "hover:bg-violet-500/10 hover:shadow-lg",
-                  "border border-transparent hover:border-violet-500/30",
-                  pathname === '/ai-development' && "bg-violet-500/10 border-violet-500/30 shadow-lg"
-                )}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center text-xl shadow-lg shadow-violet-500/20">
-                    🤖
-                  </div>
-                  <div>
-                    <div className={cn(
-                      "text-sm font-semibold",
-                      pathname === '/ai-development' ? "text-violet-soft" : "text-white/80"
-                    )}>
-                      AI Development
+          <div className="flex max-h-[calc(100vh-11rem)] overflow-y-auto">
+            {/* AI services — three columns */}
+            <div className="grid flex-1 grid-cols-3 gap-x-4 p-6">
+              {serviceColumns.map((column) => (
+                <div key={column.join('|')} className="min-w-0 space-y-5">
+                  {column.map((category) => (
+                    <div key={category}>
+                      <p className="mb-2 px-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-violet-300/80">
+                        {category}
+                      </p>
+                      <div className="space-y-0.5">
+                        {coreServiceNavigationItems
+                          .filter((item) => item.category === category)
+                          .map((item) => (
+                            <ServiceLink
+                              key={item.slug}
+                              item={item}
+                              active={pathname === item.path}
+                              onNavigate={close}
+                            />
+                          ))}
+                      </div>
                     </div>
-                    <div className="text-xs text-ink-mute">
-                      All AI development services
-                    </div>
-                  </div>
+                  ))}
                 </div>
-              </Link>
-
-              <div className="mt-4 pt-4 border-t border-white/10">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-ink-mute">
-                    {serviceNavigationItems.length} services available
-                  </span>
-                  <span className="flex items-center gap-1 text-emerald-400">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    Live
-                  </span>
-                </div>
-              </div>
+              ))}
             </div>
 
-            {/* Right Side - All Subpages */}
-            <div className="flex-1 overflow-y-auto p-4">
-              <div className="text-xs font-semibold text-ink-mute uppercase tracking-wider mb-3 flex items-center justify-between">
-                <span>All AI Development Services</span>
-                <span className="text-[10px] text-violet-soft font-medium">{serviceNavigationItems.length} services</span>
+            {/* Industries panel */}
+            <div className="w-[330px] shrink-0 border-l border-white/[0.07] bg-white/[0.02] p-6">
+              <div className="mb-2 flex items-center justify-between px-2.5">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-300/80">
+                  By Industry
+                </p>
+                <span className="text-[11px] text-white/35">{serviceNavigationItems.length}</span>
               </div>
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-x-1 gap-y-0.5">
                 {serviceNavigationItems.map((item) => (
                   <Link
                     key={item.slug}
                     href={item.path}
-                    onClick={() => setIsOpen(false)}
+                    onClick={close}
+                    title={item.description}
                     className={cn(
-                      "group p-3 rounded-lg transition-all duration-300",
-                      "hover:bg-violet-500/10 hover:shadow-sm hover:scale-[1.02]",
-                      "border border-transparent hover:border-violet-500/20",
-                      pathname === item.path && "bg-violet-500/10 border-violet-500/20 shadow-sm"
+                      'truncate rounded-md px-2.5 py-[5px] text-[12.5px] transition-colors duration-150',
+                      pathname === item.path
+                        ? 'bg-cyan-400/10 text-white'
+                        : 'text-white/55 hover:bg-white/[0.06] hover:text-white',
                     )}
                   >
-                    <div className="flex items-start gap-2.5">
-                      <span className="text-base mt-0.5 group-hover:scale-110 transition-transform duration-300">
-                        {item.icon}
-                      </span>
-                      <div className="min-w-0">
-                        <div className={cn(
-                          "text-sm font-medium transition-colors duration-200",
-                          pathname === item.path ? "text-violet-soft" : "text-white/70 group-hover:text-violet-soft"
-                        )}>
-                          {item.title}
-                        </div>
-                        <div className="text-xs text-white/30 truncate">
-                          {item.description}
-                        </div>
-                      </div>
-                    </div>
+                    {item.navLabel ?? item.title.replace(/ AI$/, '')}
                   </Link>
                 ))}
-              </div>
-
-              <div className="mt-3 pt-3 border-t border-white/10">
-                <Link
-                  href="/ai-development-cost"
-                  onClick={() => setIsOpen(false)}
-                  className="group text-sm text-violet-soft hover:text-violet-400 font-medium flex items-center gap-1 transition-all duration-200 hover:gap-2"
-                >
-                  View AI Development Pricing Guide
-                  <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
-                </Link>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-white/10 p-3 bg-background/60">
-            <div className="flex items-center justify-between text-xs text-ink-mute">
-              <div className="flex items-center gap-3">
-                <span className="flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  USA-based senior engineers
-                </span>
-                <span className="text-white/20">|</span>
-                <span>Fixed-price contracts</span>
-                <span className="text-white/20">|</span>
-                <span>Full IP transfer</span>
-              </div>
-              <span className="text-violet-soft font-medium">
-                {serviceNavigationItems.length} services
+          {/* Footer bar */}
+          <div className="flex items-center justify-between gap-4 border-t border-white/[0.07] bg-white/[0.02] px-6 py-3.5">
+            <div className="flex items-center gap-3 text-xs text-white/45">
+              <span className="flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                USA-based senior engineers
               </span>
+              <span className="text-white/15">|</span>
+              <span>Fixed-price contracts</span>
+              <span className="text-white/15">|</span>
+              <span>Full IP transfer</span>
+            </div>
+            <div className="flex shrink-0 items-center gap-5 text-[13px] font-medium">
+              <Link
+                href="/ai-development-cost"
+                onClick={close}
+                className="text-white/60 transition-colors hover:text-white"
+              >
+                Pricing guide
+              </Link>
+              <Link
+                href="/ai-development"
+                onClick={close}
+                className="group inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-black transition-opacity hover:opacity-90"
+              >
+                View all {totalServices} services
+                <span className="transition-transform group-hover:translate-x-0.5">→</span>
+              </Link>
             </div>
           </div>
         </div>

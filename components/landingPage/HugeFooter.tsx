@@ -93,15 +93,15 @@ export function HugeFooter({ cmsNavigation }: { cmsNavigation?: CmsFooterItem[] 
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <a
               href={`mailto:${COMPANY.email}`}
-              className="inline-flex items-center gap-3 bg-foreground text-background rounded-full px-7 py-4 text-sm font-medium hover:opacity-90 transition-opacity"
+              className="inline-flex max-w-full min-w-0 items-center justify-center gap-3 bg-foreground text-background rounded-3xl sm:rounded-full px-5 sm:px-7 py-4 text-xs sm:text-sm font-medium hover:opacity-90 transition-opacity"
             >
-              {COMPANY.email}
-              <span>→</span>
+              <span className="min-w-0 break-all">{COMPANY.email}</span>
+              <span className="shrink-0">→</span>
             </a>
 
             <Link
               href="/contact"
-              className="inline-flex items-center gap-3 border border-foreground/40 rounded-full px-7 py-4 text-sm font-medium hover:bg-foreground hover:text-background transition-colors"
+              className="inline-flex items-center justify-center gap-3 border border-foreground/40 rounded-full px-7 py-4 text-sm font-medium hover:bg-foreground hover:text-background transition-colors"
             >
               Book a discovery call
             </Link>
@@ -111,7 +111,7 @@ export function HugeFooter({ cmsNavigation }: { cmsNavigation?: CmsFooterItem[] 
         {/* Link columns */}
         <div className="grid grid-cols-2 md:grid-cols-5 gap-10 md:gap-8 pb-16 border-b border-border/40">
           {/* Brand */}
-          <div className="col-span-2 max-w-md">
+          <div className="col-span-2 min-w-0 max-w-md">
             <div className="flex items-start gap-4">
               <motion.div
                 animate={{
@@ -135,7 +135,7 @@ export function HugeFooter({ cmsNavigation }: { cmsNavigation?: CmsFooterItem[] 
 />
               </motion.div>
 
-              <div>
+              <div className="min-w-0">
                 <span className="text-2xl font-bold tracking-tight">
                   ClickMasters
                 </span>

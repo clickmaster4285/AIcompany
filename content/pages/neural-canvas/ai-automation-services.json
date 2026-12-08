@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Integrates with your ERP, CRM and helpdesk",
-    "metrics": [
-      {
-        "value": "$15K",
-        "label": "Starting investment",
-        "description": "For a single-workflow automation"
-      },
-      {
-        "value": "6–16",
-        "label": "Weeks to launch",
-        "description": "For most focused automations"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free assessment within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "AI automation stack",

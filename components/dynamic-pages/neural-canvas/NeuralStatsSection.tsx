@@ -577,7 +577,7 @@ export function NeuralStatsSection({
           "mx-auto max-w-[1440px]",
         )}
       >
-        <div className="-mb-16 sm:-mb-14 lg:-mb-56">
+        <div className="mb-10 sm:mb-12 lg:mb-14">
           <SectionHeading
             eyebrow={section.eyebrow}
             title={

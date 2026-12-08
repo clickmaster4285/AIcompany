@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Tested implementations · Documentation for audit and board review",
-    "metrics": [
-      {
-        "value": "$30K–$80K",
-        "label": "Typical single-system engagement",
-        "description": "Bias testing + SHAP + governance"
-      },
-      {
-        "value": "$80K–$220K",
-        "label": "Full responsible AI program",
-        "description": "All applicable components"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Talk to an AI engineer"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Responsible AI",

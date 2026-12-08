@@ -47,23 +47,6 @@
       "href": "#labeling-capabilities"
     },
     "trustText": "Fixed or per-unit pricing · Full quality control · USA-based oversight",
-    "metrics": [
-      {
-        "value": "$5K",
-        "label": "Starting investment",
-        "description": "For focused classification datasets"
-      },
-      {
-        "value": "2–16",
-        "label": "Weeks to deliver",
-        "description": "Depending on volume and complexity"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free assessment within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Data labeling stack",

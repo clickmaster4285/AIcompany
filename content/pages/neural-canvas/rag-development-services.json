@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Citations and access control built in",
-    "metrics": [
-      {
-        "value": "$25K",
-        "label": "Starting investment",
-        "description": "For single knowledge base Q&A"
-      },
-      {
-        "value": "$25K–$60K",
-        "label": "Most common range",
-        "description": "For standard enterprise RAG"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free consultation within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "RAG stack",

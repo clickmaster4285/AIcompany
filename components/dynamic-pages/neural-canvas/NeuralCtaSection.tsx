@@ -155,6 +155,7 @@ function CtaOrbitalSystem({
       <motion.div
         className={cn(
           "absolute inset-[41%]",
+          "opacity-[0.12]",
           "rounded-full",
           "border border-white/[0.12]",
           "bg-[radial-gradient(circle_at_35%_25%,rgba(255,255,255,0.32),var(--neural-primary)_35%,rgba(0,0,0,0.15)_72%)]",
@@ -251,7 +252,7 @@ export function NeuralCtaSection({
   const rawContentY = useTransform(
     scrollYProgress,
     [0, 0.5, 1],
-    [100, 0, -100],
+    [24, 0, -24],
   );
 
   const rawOrbitY = useTransform(

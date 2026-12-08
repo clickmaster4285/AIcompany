@@ -207,16 +207,19 @@ export function SectionHeading({
         <h2
           className={cn(
             "font-semibold",
-            "leading-[1]",
             "tracking-[-0.045em]",
             "text-white",
+            "break-words",
             size === "large"
               ? [
-                  "text-[clamp(2.5rem,4.4vw,5rem)]",
+                  "text-[clamp(2.25rem,4.4vw,5rem)]",
                 ]
               : [
-                  "text-[clamp(2.15rem,3.6vw,4.1rem)]",
+                  "text-[clamp(2rem,3.6vw,4.1rem)]",
                 ],
+            // Must come after the font-size class: tailwind-merge drops a
+            // leading-* that appears before a text-* size.
+            "leading-[1.05]",
           )}
         >
           {titleParts ? (

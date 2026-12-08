@@ -162,10 +162,10 @@ export function LocationDropdownNav() {
       </button>
 
       {isOpen && (
-        <div className="absolute top-full left-0 mt-2 w-[700px] max-w-[90vw] glass rounded-xl shadow-2xl overflow-hidden dropdown-enter">
+        <div className="fixed left-1/2 top-20 -translate-x-1/2 w-[760px] max-w-[92vw] z-50 rounded-xl border border-white/10 bg-[#0b0b0f] shadow-2xl shadow-black/60 ring-1 ring-violet-500/10 overflow-hidden dropdown-enter">
           <div className="flex h-[420px]">
             {/* Left Side - Main Page */}
-            <div className="w-1/3 border-r border-white/10 overflow-y-auto p-4 bg-background/60">
+            <div className="w-1/3 border-r border-white/10 overflow-y-auto p-4 bg-white/[0.03]">
               <div className="text-xs font-semibold text-ink-mute uppercase tracking-wider mb-3">
                 Main Page
               </div>
@@ -317,7 +317,7 @@ export function LocationDropdownNav() {
             </div>
           </div>
 
-          <div className="border-t border-white/10 p-3 bg-background/60">
+          <div className="border-t border-white/10 p-3 bg-white/[0.03]">
             <div className="flex items-center justify-between text-xs text-ink-mute">
               <div className="flex items-center gap-3">
                 <span className="flex items-center gap-1">

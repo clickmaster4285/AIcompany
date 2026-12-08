@@ -39,13 +39,13 @@ export function GlobalLeadForm() {
       />
 
       <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-        <div className="max-w-2xl">
+        <div className="min-w-0 max-w-2xl">
           <div className="mb-6 inline-flex items-center gap-3 rounded-full border border-border/60 bg-foreground/[0.03] px-4 py-2 text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground backdrop-blur-xl">
             <Sparkles className="h-3.5 w-3.5 text-violet-400" />
             Start a Project
           </div>
 
-          <h2 className="text-4xl font-semibold leading-[0.96] tracking-tighter md:text-6xl lg:text-7xl">
+          <h2 className="text-[2rem] font-semibold leading-[1.02] tracking-tighter [overflow-wrap:anywhere] sm:text-4xl md:text-6xl lg:text-7xl">
             Tell us what you want to{" "}
             <span className="bg-gradient-to-r from-violet-400 via-fuchsia-300 to-cyan-300 bg-clip-text font-serif italic font-normal text-transparent">
               ship
@@ -75,15 +75,15 @@ export function GlobalLeadForm() {
 
           <a
             href={`mailto:${COMPANY.email}`}
-            className="mt-8 inline-flex items-center gap-3 text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
+            className="mt-8 inline-flex max-w-full items-center gap-3 break-all text-sm font-medium text-foreground/80 transition-colors hover:text-foreground"
           >
-            <Mail className="h-4 w-4 text-violet-400" />
+            <Mail className="h-4 w-4 shrink-0 text-violet-400" />
             {COMPANY.email}
           </a>
         </div>
 
         <form
-          className="glass relative overflow-hidden rounded-3xl p-5 shadow-[0_40px_120px_-70px_rgba(139,92,246,0.9)] md:p-7"
+          className="glass relative min-w-0 overflow-hidden rounded-3xl p-5 shadow-[0_40px_120px_-70px_rgba(139,92,246,0.9)] md:p-7"
           onSubmit={async (event) => {
             event.preventDefault();
             const form = event.currentTarget;
@@ -134,7 +134,7 @@ export function GlobalLeadForm() {
                 name="name"
                 required
                 placeholder="Your name"
-                className="h-12 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-violet-400"
+                className="h-12 w-full min-w-0 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-violet-400"
               />
             </label>
 
@@ -147,7 +147,7 @@ export function GlobalLeadForm() {
                 type="email"
                 required
                 placeholder="you@company.com"
-                className="h-12 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-violet-400"
+                className="h-12 w-full min-w-0 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-violet-400"
               />
             </label>
           </div>
@@ -161,7 +161,7 @@ export function GlobalLeadForm() {
                 name="projectType"
                 required
                 defaultValue=""
-                className="h-12 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors focus:border-violet-400"
+                className="h-12 w-full min-w-0 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors focus:border-violet-400"
               >
                 <option value="" disabled>
                   Select one
@@ -182,7 +182,7 @@ export function GlobalLeadForm() {
                 name="budget"
                 required
                 defaultValue=""
-                className="h-12 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors focus:border-violet-400"
+                className="h-12 w-full min-w-0 rounded-2xl border border-border/60 bg-background/60 px-4 text-sm outline-none transition-colors focus:border-violet-400"
               >
                 <option value="" disabled>
                   Select range
@@ -204,7 +204,7 @@ export function GlobalLeadForm() {
               required
               rows={5}
               placeholder="Tell us about the product, data, users, timeline or technical problem."
-              className="min-h-36 resize-y rounded-2xl border border-border/60 bg-background/60 px-4 py-3 text-sm leading-6 outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-violet-400"
+              className="min-h-36 w-full min-w-0 resize-y rounded-2xl border border-border/60 bg-background/60 px-4 py-3 text-sm leading-6 outline-none transition-colors placeholder:text-muted-foreground/55 focus:border-violet-400"
             />
           </label>
 
@@ -233,7 +233,7 @@ export function GlobalLeadForm() {
 
           {submitted && (
             <div className="mt-5 rounded-2xl border border-emerald-400/25 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
-              Thanks. Your brief is ready for review. For immediate help, email {COMPANY.email}.
+              Thanks. Your brief is ready for review. For immediate help, email <span className="break-all">{COMPANY.email}</span>.
             </div>
           )}
         </form>

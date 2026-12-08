@@ -116,8 +116,8 @@ export function Navbar({ className, cmsNavigation, siteName, logo }: NavbarProps
                   className="relative text-sm font-medium text-white/80 hover:text-white transition-colors"
                 />
                 {link.children.length > 0 && (
-                  <div className="absolute left-0 top-full hidden min-w-48 pt-3 group-hover:block group-focus-within:block">
-                    <div className="border border-white/10 bg-black/95 p-3 shadow-xl">
+                  <div className="absolute left-0 top-full z-50 hidden min-w-48 pt-3 group-hover:block group-focus-within:block">
+                    <div className="rounded-xl border border-white/10 bg-[#0b0b0f] p-3 shadow-2xl shadow-black/60">
                       {link.children.map((child) => (
                         <CmsNavLink
                           key={child.id}

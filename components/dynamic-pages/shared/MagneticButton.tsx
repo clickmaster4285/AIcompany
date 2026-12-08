@@ -198,7 +198,7 @@ export function MagneticButton({
 
   return (
     <motion.div
-      className="group/magnetic relative inline-flex"
+      className="group/magnetic relative inline-flex max-w-full"
       style={
         reduceMotion
           ? undefined
@@ -234,7 +234,7 @@ export function MagneticButton({
             : undefined
         }
         className={cn(
-          "relative isolate inline-flex overflow-hidden",
+          "relative isolate inline-flex max-w-full overflow-hidden",
           "items-center justify-center gap-3",
           "rounded-full border",
           "font-semibold tracking-[-0.015em]",
@@ -314,7 +314,7 @@ export function MagneticButton({
           </span>
         )}
 
-        <span className="relative z-10">
+        <span className="relative z-10 min-w-0 text-center">
           {link.label}
         </span>
 

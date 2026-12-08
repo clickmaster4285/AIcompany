@@ -9,7 +9,7 @@ export function ContactDetails({
     <address className={`not-italic ${className}`}>
       <p className="font-semibold text-foreground">{COMPANY.legalName}</p>
       <p className="mt-3">
-        <a className="hover:text-foreground" href={`mailto:${COMPANY.email}`}>
+        <a className="break-all hover:text-foreground" href={`mailto:${COMPANY.email}`}>
           {COMPANY.email}
         </a>
       </p>

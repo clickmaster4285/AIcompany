@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Builds on your existing warehouse",
-    "metrics": [
-      {
-        "value": "$30K–$80K",
-        "label": "Typical enterprise project",
-        "description": "Multi-source ETL + feature engineering"
-      },
-      {
-        "value": "$10K–$250K",
-        "label": "Total cost range",
-        "description": "Single-source → Full MLOps platform"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Talk to an AI engineer within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "AI data stack",

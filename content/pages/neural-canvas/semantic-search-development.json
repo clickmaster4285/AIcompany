@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Measured relevance",
-    "metrics": [
-      {
-        "value": "$25K",
-        "label": "Starting investment",
-        "description": "For a semantic search platform"
-      },
-      {
-        "value": "8–16",
-        "label": "Weeks to launch",
-        "description": "For a semantic search platform"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free consultation within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Semantic search stack",

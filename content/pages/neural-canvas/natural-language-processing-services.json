@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Fine-tuned or LLM-based — whichever fits",
-    "metrics": [
-      {
-        "value": "$20K–$250K",
-        "label": "Development cost",
-        "description": "Classification · NER · Extraction"
-      },
-      {
-        "value": "$20K–$70K",
-        "label": "Most common range",
-        "description": "Classification, NER and sentiment projects"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free consultation within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "NLP stack",

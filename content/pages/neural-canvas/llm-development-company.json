@@ -49,23 +49,6 @@
       "href": "#llm-capabilities"
     },
     "trustText": "Fixed price · Full IP ownership · Senior USA-based engineers",
-    "metrics": [
-      {
-        "value": "$20K",
-        "label": "Starting investment",
-        "description": "For a focused LLM integration"
-      },
-      {
-        "value": "6–10",
-        "label": "Weeks to launch",
-        "description": "For most focused integrations"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Technical response within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Multi-model intelligence",

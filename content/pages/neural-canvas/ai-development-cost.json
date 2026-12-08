@@ -46,23 +46,6 @@
       "href": "/custom-ai-development/"
     },
     "trustText": "Fixed-price · Full IP ownership · USA-based engineers",
-    "metrics": [
-      {
-        "value": "$8K",
-        "label": "Starting investment",
-        "description": "For a basic AI chatbot"
-      },
-      {
-        "value": "$30K–$100K",
-        "label": "Most common range",
-        "description": "For mid-market AI projects"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free estimate within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "AI development stack",

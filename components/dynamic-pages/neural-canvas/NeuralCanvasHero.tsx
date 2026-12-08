@@ -1120,7 +1120,8 @@ export function NeuralCanvasHero({
             <h1
               className={cn(
                 "max-w-[860px]",
-                "text-[clamp(3.35rem,6.2vw,7rem)]",
+                "text-[clamp(2.25rem,10vw,3.35rem)] sm:text-[clamp(3.35rem,6.2vw,7rem)]",
+                "break-words [hyphens:auto]",
                 "font-semibold",
                 "leading-[0.92]",
                 "tracking-[-0.06em]",

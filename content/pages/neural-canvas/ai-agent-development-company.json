@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Human-in-the-loop by design",
-    "metrics": [
-      {
-        "value": "$45K",
-        "label": "Starting investment",
-        "description": "For single agent with defined scope"
-      },
-      {
-        "value": "$60K–$120K",
-        "label": "Most common range",
-        "description": "For single-agent with 5–8 tools"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free estimate within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Agent stack",

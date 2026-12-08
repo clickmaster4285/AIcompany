@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP including model weights · Self-hosted options",
-    "metrics": [
-      {
-        "value": "$8,000–$25,000",
-        "label": "LoRA / QLoRA 7B",
-        "description": "Parameter-efficient fine-tuning"
-      },
-      {
-        "value": "$40,000–$120,000",
-        "label": "Full fine-tuning 70B+",
-        "description": "Enterprise-scale adaptation"
-      },
-      {
-        "value": "4–20 weeks",
-        "label": "Typical timeline",
-        "description": "From dataset prep to deployment"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Fine-tuning stack",

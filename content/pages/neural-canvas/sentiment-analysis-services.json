@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Domain-adapted models",
-    "metrics": [
-      {
-        "value": "$20K",
-        "label": "Starting investment",
-        "description": "For standard sentiment analysis"
-      },
-      {
-        "value": "6–10",
-        "label": "Weeks to launch",
-        "description": "For standard sentiment analysis"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free consultation within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Sentiment stack",

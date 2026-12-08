@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · A/B testing included",
-    "metrics": [
-      {
-        "value": "$40K–$200K",
-        "label": "Development cost",
-        "description": "Catalog size · Algorithm · Serving"
-      },
-      {
-        "value": "$55K–$120K",
-        "label": "Most common deployment",
-        "description": "Hybrid recommendation for eCommerce or media"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Talk to an AI engineer within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Recommendation stack",

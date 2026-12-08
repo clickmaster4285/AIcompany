@@ -602,7 +602,7 @@ export function NeuralObjectionsSection({
           Match the FAQ heading rhythm so the Direct Answers
           content sits tight under the numbered section label.
         */}
-        <div className="-mb-16 sm:-mb-14 lg:-mb-56">
+        <div className="mb-10 sm:mb-12 lg:mb-14">
           <SectionHeading
             eyebrow={section.eyebrow}
             title={

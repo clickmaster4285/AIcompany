@@ -544,7 +544,7 @@ export function NeuralProcessTimeline({
         {/* Sticky heading */}
         <div className="relative">
           <div className="lg:sticky lg:top-32">
-            <div className="-mb-16 sm:-mb-14 lg:-mb-56">
+            <div className="mb-10 sm:mb-12 lg:mb-14">
               <SectionHeading
                 eyebrow={section.eyebrow}
                 title={

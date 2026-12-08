@@ -46,23 +46,6 @@
       "href": "#capabilities"
     },
     "trustText": "Fixed-price · Full IP ownership · Human handoff built in",
-    "metrics": [
-      {
-        "value": "$8K",
-        "label": "Starting investment",
-        "description": "For a basic FAQ / info bot"
-      },
-      {
-        "value": "$25K–$80K",
-        "label": "Most common range",
-        "description": "For mid-complexity chatbot projects"
-      },
-      {
-        "value": "24h",
-        "label": "Initial response",
-        "description": "Free consultation within one business day"
-      }
-    ],
     "visual": {
       "type": "neural-sphere",
       "label": "Chatbot stack",
